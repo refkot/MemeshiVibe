@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090a0c" />
+  <meta name="description" content="Nocturne — тихое пространство для мыслей и обучения." />
+  <title>Nocturne — пространство мысли</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">✳</div><span>nocturne</span><button class="icon-button sidebar-close" id="closeSidebar" aria-label="Закрыть меню">×</button></div>
+      <button class="new-chat" id="newChat"><span class="plus">＋</span><span>Новый диалог</span><kbd>⌘ K</kbd></button>
+      <div class="section-label">ПРОСТРАНСТВА <button class="tiny-plus" id="addSpace" aria-label="Добавить пространство">＋</button></div>
+      <div class="spaces" id="spaces"></div>
+      <div class="section-label recent-label">НЕДАВНИЕ</div>
+      <div class="thread-list" id="threads"></div>
+      <div class="sidebar-bottom"><div class="local-note"><span class="green-dot"></span><span>Сохранено на этом устройстве</span></div><button class="profile" id="settingsBtn"><div class="avatar">Н</div><div class="profile-info"><strong>Моё пространство</strong><span>Настройки модели</span></div><span class="more">···</span></button></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><button class="icon-button menu-toggle" id="menuToggle" aria-label="Открыть меню">☰</button><div class="crumb"><span id="currentSpace">ЛИЧНОЕ</span><span class="slash">/</span><span id="currentThread">Новый диалог</span></div><div class="top-actions"><span class="model-pill"><i></i><span id="modelLabel">Claude Opus</span><span class="chevron">⌄</span></span><button class="icon-button" id="topSettings" aria-label="Настройки">⚙</button></div></header>
+      <div class="chat-scroll" id="chatScroll"><div class="welcome" id="welcome"><div class="flower-orbit"><span class="orbit orbit-a"></span><span class="orbit orbit-b"></span><span class="flower">✿</span><span class="spark spark-a">✧</span><span class="spark spark-b">✦</span></div><div class="eyebrow"><span></span> ВАШЕ ТИХОЕ ПРОСТРАНСТВО <span></span></div><h1>Мыслите <em>свободно.</em></h1><p class="welcome-sub">Место, где любопытство встречается с ясностью.<br>С чего начнём сегодня?</p>
+          <div class="suggestions"><button class="suggestion" data-prompt="Помоги мне разобраться в сложной теме шаг за шагом"><span class="suggestion-icon">◌</span><span><strong>Разобраться в теме</strong><small>Объяснить сложное простыми словами</small></span><span class="arrow">↗</span></button><button class="suggestion" data-prompt="Составь план обучения по интересующей меня теме"><span class="suggestion-icon">⌁</span><span><strong>Составить план</strong><small>Превратить большую цель в шаги</small></span><span class="arrow">↗</span></button><button class="suggestion" data-prompt="Посмотри на мою идею и помоги развить её"><span class="suggestion-icon">✧</span><span><strong>Подумать вместе</strong><small>Исследовать идею с разных сторон</small></span><span class="arrow">↗</span></button></div>
+        </div><div class="messages" id="messages"></div></div>
+      <div class="composer-wrap"><div class="composer" id="composer"><textarea id="prompt" rows="1" placeholder="Напишите, о чём хотите подумать…" aria-label="Сообщение"></textarea><div class="composer-tools"><div class="tool-group"><button class="tool-button" id="attachBtn" title="Прикрепить файл">＋</button><input type="file" id="fileInput" hidden multiple accept="image/*,.pdf,.txt,.doc,.docx,.csv,.json"/><span class="attach-hint">Добавить файл</span><span class="attached" id="attached"></span></div><button class="send-button" id="sendBtn" aria-label="Отправить">↑</button></div></div><div class="composer-foot"><span>ИИ может ошибаться — проверяйте важную информацию</span><span>↵ отправить&nbsp; · &nbsp;⇧↵ новая строка</span></div></div>
+      <div class="mobile-backdrop" id="backdrop"></div>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="settingsModal"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><button class="modal-close" id="closeSettings">×</button><div class="modal-kicker">ВАШЕ ПРОСТРАНСТВО</div><h2 id="settingsTitle">Подключение API</h2><p class="modal-desc">Укажите ключ клиента. Адрес и модель можно задать ниже при необходимости. Ключ хранится только в этом браузере.</p><label class="field-label" for="apiKey">API-ключ</label><div class="key-field"><input class="field" id="apiKey" type="password" placeholder="Вставьте API-ключ" autocomplete="off"/><button id="toggleKey" class="eye-button" aria-label="Показать ключ">◉</button></div><details class="advanced-settings"><summary>Дополнительные настройки клиента</summary><label class="field-label" for="apiEndpoint">Адрес API</label><input class="field" id="apiEndpoint" placeholder="https://api.openai.com/v1/chat/completions"/><label class="field-label" for="modelInput">Модель</label><input class="field" id="modelInput" placeholder="Например: gpt-4o"/></details><div class="security-note"><span>◇</span><span>Для разных клиентов укажите их endpoint и модель в дополнительных настройках. Если провайдер поддерживает стандартный OpenAI endpoint, достаточно ключа. Ключ хранится в localStorage этого браузера; не используйте общий компьютер.</span></div><div class="modal-actions"><button class="subtle-button" id="clearSettings">Очистить</button><button class="primary-button" id="saveSettings">Сохранить настройки</button></div></section></div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
